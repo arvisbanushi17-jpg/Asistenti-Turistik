@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Albania Travel Gazette 🇦🇱</title>
+  <style>
+      body {
+          margin: 0;
+          font-family: Georgia, serif;
+          background: linear-gradient(to right, #f0f4f8, #d9e2ec);
+          color: #333;
+      }
+      #chat {
+          width: 700px;
+          margin: 20px auto;
+          background: #fffdfa;
+          border-radius: 15px;
+          overflow: hidden;
+          box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      }
+      header {
+          background: #003366;
+          color: #fff;
+          padding: 18px;
+          text-align: center;
+          font-size: 24px;
+          font-weight: bold;
+      }
+      #messages {
+          height: 550px;
+          overflow-y: auto;
+          padding: 15px;
+          line-height: 1.7;
+          font-size: 16px;
+      }
+      .msg {
+          margin: 12px 0;
+          padding: 12px 15px;
+          border-radius: 12px;
+          max-width: 90%;
+      }
+      .user { background: #cce5ff; margin-left: auto; }
+      .bot { background: #e9ffe6; }
+      #inputBox { display: flex; border-top: 1px solid #ccc; }
+      input { flex: 1; padding: 12px; border: none; outline: none; font-size: 16px; }
+      button { padding: 12px; border: none; background: #007b33; color: white; cursor: pointer; font-weight: bold; }
+      .quick { display: flex; gap: 6px; padding: 6px; }
+      .quick button { flex: 1; background: #eee; color: #111; font-weight: bold; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+<div id="chat">
+  <header>Touristic Assistant</header>
+
+  <div class="quick">
+    <button onclick="quick('Sea')">Sea</button>
+    <button onclick="quick('Mountain')">Mountain</button>
+    <button onclick="quick('Adventure')">Adventure</button>
+    <button onclick="quick('Culture')">Culture</button>
+  </div>
+
+  <div id="messages"></div>
+
+  <div id="inputBox">
+    <input id="input" placeholder="Ask about Albania – the Heart of the Mediterranean"/>
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script>
+  const input = document.getElementById("input");
+  const messages = document.getElementById("messages");
+
+  function add(text, type){
+    const d = document.createElement("div");
+    d.className = "msg " + type;
+    d.innerHTML = text;
+    messages.appendChild(d);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function bot(t){ add("<b>Assistant:</b><br>"+t,"bot"); }
+  function user(t){ add("<b>You:</b> "+t,"user"); }
+
+  function quick(text){
+    input.value = text;
+    sendMessage();
+  }
+
+  window.onload = () => {
+    bot("Welcome! Ask about destinations in Albania for a detailed travel article.");
+  };
+
+  function getResponse(t){
+    t = t.toLowerCase();
+
+    // ================= ALL DESTINATIONS =================
+    if(t.includes("ksamil")){
+      return `<b>Ksamil – Jewel of the Ionian Coast 🏝️</b><br>
+Ksamil is a coastal paradise in southern Albania, known for its white sandy beaches, turquoise waters, and small offshore islands that can be explored by boat. Located within Butrint National Park, the area is rich in Mediterranean flora and fauna. Historically, Ksamil was part of ancient trade routes linking Greek, Roman, and Byzantine civilizations. Visitors can enjoy swimming, snorkeling, and tasting fresh seafood at local taverns. Best visited in summer, early in the day to enjoy the beaches before crowds arrive.`;
+    }
+
+    if(t.includes("vlore")){
+      return `<b>Vlore – Where Two Seas Embrace 🌅</b><br>
+Vlore lies at the southern tip of Albania, where the Adriatic and Ionian Seas meet. Its beaches range from lively urban stretches to tranquil coves, while the historic old town reflects centuries of maritime trade and Albanian independence. Vlore offers boating, swimming, and culinary experiences featuring seafood and local wines. The city’s historical significance includes being the site where Albania declared independence in 1912.`;
+    }
+
+    if(t.includes("dhermi")){
+      return `<b>Dhërmi – A Riviera Symphony of Sea and Rock 🌊</b><br>
+Nestled between mountains and the Ionian Sea, Dhërmi features cliffs, long sandy beaches, and clear waters. The village enjoys a Mediterranean climate ideal for swimming and sunbathing in summer. Dhërmi retains traditional stone houses and olive groves, blending authentic Albanian culture with vibrant nightlife. Activities include snorkeling, exploring hidden coves, and hiking nearby trails.`;
+    }
+
+    if(t.includes("theth")){
+      return `<b>Theth – Alpine Gem of Northern Albania 🏔️</b><br>
+Theth is a remote village in the Albanian Alps, surrounded by mountains, deep valleys, and waterfalls. The region has an alpine climate with snowy winters and cool summers. Historically, Theth has preserved traditional tower houses and local folklore. Visitors can hike to Grunas Waterfall, explore the Blue Eye pool, and experience cultural festivals. It is ideal for eco-tourism and photography.`;
+    }
+
+    if(t.includes("valbona")){
+      return `<b>Valbona – Nature’s Alpine Masterpiece 🌄</b><br>
+Valbona Valley is celebrated for its alpine meadows, pristine rivers, and diverse wildlife including brown bears and golden eagles. The valley has a continental climate with mild summers and snowy winters. Historically, it has been home to small mountain communities preserving traditional Albanian culture. Activities include trekking, hiking, photography, and staying in guesthouses. Summer hikes are complemented by wildflowers and breathtaking panoramas.`;
+    }
+
+    if(t.includes("vjosa")){
+      return `<b>Vjosa River – Europe’s Last Wild River 🚣</b><br>
+The Vjosa River flows freely through southern Albania, maintaining its natural course for centuries. It supports diverse aquatic species and riverbank ecosystems. Historically, villages along its banks have preserved traditional lifestyles. Visitors can enjoy rafting, kayaking, and exploring the surrounding countryside. The river offers both adventure and cultural insights.`;
+    }
+
+    if(t.includes("butrint")){
+      return `<b>Butrint Archaeological Park – Living History 🏺</b><br>
+Located in southern Albania, Butrint is a UNESCO World Heritage Site with layers of Greek, Roman, Byzantine, Venetian, and Ottoman civilizations. The park includes an amphitheatre, mosaics, and city walls set amidst wetlands. Its strategic location made it a historic trading hub. Activities include guided tours, photography, and exploring natural habitats.`;
+    }
+
+    if(t.includes("kruje")){
+      return `<b>Krujë – Cradle of Albanian Resistance 🏰</b><br>
+Krujë is a historic town north of Tirana, famous for Skanderbeg’s Castle, the Old Bazaar, and museums. The town sits on a hill with panoramic views. It played a central role in resisting the Ottoman Empire and preserving Albanian identity. Visitors can explore the castle, bazaar, museums, and enjoy local crafts and traditional cuisine.`;
+    }
+
+    if(t.includes("berat")){
+      return `<b>Berat – City of a Thousand Windows 🏘️</b><br>
+Berat, a UNESCO World Heritage Site, is located along the Osum River in central Albania. Known for Ottoman-era architecture, Berat Castle, and the Onufri Museum, it showcases centuries of cultural heritage. Visitors can stroll the riverside promenades, explore historic churches, and enjoy local gastronomy.`;
+    }
+
+    if(t.includes("gjirokaster")){
+      return `<b>Gjirokastër – Stone City of the South 🪨</b><br>
+Gjirokastër is a UNESCO city in southern Albania with stone houses, Gjirokastër Castle, and museums. The town preserves southern Albanian traditions and Ottoman architecture. Activities include castle tours, exploring traditional crafts, and attending cultural events.`;
+    }
+
+    if(t.includes("durres")){
+      return `<b>Durrës – Ancient Port of the Adriatic ⚓</b><br>
+Durrës, on the Adriatic coast, is a historic port city with Roman amphitheatre, sandy beaches, and modern cultural events. Historically a hub for trade and Roman settlements, it offers visitors leisure, history, and vibrant coastal life. Activities include beach relaxation, historical tours, and sampling local cuisine.`;
+    }
+
+    if(t.includes("shkoder")){
+      return `<b>Shkodër – Cultural Heart of the North 🎭</b><br>
+Shkodër lies near Lake Shkodra in northern Albania. Rozafa Castle, museums, and cultural events highlight the city’s history. It has a mix of Catholic, Orthodox, and Muslim heritage, reflecting centuries of religious harmony. Activities include lake exploration, hiking, and attending music and arts festivals.`;
+    }
+
+    if(t.includes("shengjin")){
+      return `<b>Shëngjin – Northern Beach Escape 🌊</b><br>
+Shëngjin is a coastal town in northern Albania, featuring long sandy beaches, a marina, and seafood restaurants. The town has a Mediterranean climate with hot summers and mild winters. Historically a port during the Ottoman era, it now offers swimming, boating, and exploring nearby wetlands.`;
+    }
+
+    if(t.includes("divjake")){
+      return `<b>Divjakë – Nature and Lagoon Paradise 🌿</b><br>
+Divjakë is part of Divjakë-Karavasta National Park in western Albania. It features lagoons, wetlands, and diverse bird species, including flamingos. Historically a region for fishing and salt production, it is now ideal for birdwatching, cycling, and eco-tourism.`;
+    }
+
+    if(t.includes("korce")){
+      return `<b>Korçë – Cultural and Winter Haven 🎨❄️</b><br>
+Korçë, in southeastern Albania, is known for arts, festivals, and traditional bazaars. Nearby mountains allow winter sports. Historically a center of education and culture, visitors can enjoy museums, cafes, churches, and winter activities.`;
+    }
+
+    if(t.includes("voskopoje")){
+      return `<b>Voskopoje – Historical Mountain Village 🏘️</b><br>
+Voskopoje, in southeastern Albania, was a major cultural and economic hub in the 18th century. Famous for churches, frescoes, and Albanian Orthodox heritage, the village is surrounded by alpine scenery, offering hiking and cultural tourism.`;
+    }
+
+    if(t.includes("kanioni i osumit")){
+      return `<b>Osum Canyon – Nature’s Sculpted Masterpiece 🏞️</b><br>
+Osum Canyon is near Përmet in south-central Albania. Carved by the Osum River, it stretches for 26 km with dramatic cliffs. Historically a passage for local settlements, it is now popular for rafting, hiking, and photography.`;
+    }
+
+    if(t.includes("llogara")){
+      return `<b>Llogara Pass – Panoramic Mountain Gateway 🌄</b><br>
+Llogara Pass connects the Dukat Valley to the Albanian Riviera. Situated at 1,027 m, it offers pine forests, hiking trails, and paragliding. Historically a trade and military route, it now provides access to Llogara National Park with stunning sea views.`;
+    }
+
+    if(t.includes("liqeni i shkodres")){
+      return `<b>Lake Shkodra – Northern Jewel of Albania 💧</b><br>
+Lake Shkodra, shared with Montenegro, is the largest lake in the Balkans. Surrounded by mountains and wetlands, it is ideal for boating, kayaking, birdwatching, and cultural exploration of nearby historic towns like Shkodër and Rozafa Castle.`;
+    }
+
+    if(t.includes("karaburun")){
+      return `<b>Karaburun Peninsula – Adventure and Marine Life 🐠</b><br>
+Karaburun Peninsula in southwestern Albania is part of a protected marine area. Rugged coastlines, diving spots, hiking trails, and Mediterranean marine life make it ideal for eco-tourism and adventure. Historically significant for naval trade routes and shipwrecks.`;
+    }
+
+    if(t.includes("kalaja e krujes")){
+      return `<b>Krujë Castle – Fortress of History 🏰</b><br>
+Perched above Krujë, the castle is central to Skanderbeg’s resistance against the Ottoman Empire. Visitors can explore museums, exhibitions, and enjoy panoramic views. It reflects centuries of military and cultural history.`;
+    }
+
+    if(t.includes("xhamia e namazgjase")){
+      return `<b>Namazgja Mosque – Ottoman Architectural Treasure 🕌</b><br>
+Historic mosque in Krujë built in the 18th century, showcasing Ottoman architecture and Albanian Muslim heritage. Visitors can admire its design while learning about local religious traditions.`;
+    }
+
+    if(t.includes("kulla e sahatit")){
+      return `<b>Clock Tower – Symbol of Krujë 🕰️</b><br>
+Iconic tower in Krujë town center offering panoramic views. It represents the town’s historic identity and Ottoman-era heritage, and is a popular spot for photography.`;
+    }
+
+    // ================= CATEGORY RESPONSES =================
+    if(t.includes("sea")){
+      return `<b>Albania’s Coastal Wonders 🏖️</b><br>
+From Ksamil to Shëngjin, Albania’s coastline features sandy beaches, rocky coves, and crystal-clear waters. Ideal for swimming, sunbathing, water sports, and cultural exploration of coastal towns.`;
+    }
+
+    if(t.includes("mountain")){
+      return `<b>Albania’s Majestic Mountains 🏔️</b><br>
+The Albanian Alps, Korab range, and Dajti mountains showcase alpine meadows, endemic wildlife, and panoramic vistas. Perfect for hiking, trekking, and cultural exploration.`;
+    }
+
+    if(t.includes("adventure")){
+      return `<b>Adventure in Albania 🔥</b><br>
+Raft the Vjosa River, hike Osum Canyon, paraglide over Llogara Pass, kayak in Lake Shkodra, and dive around Karaburun Peninsula. Albania offers thrilling outdoor experiences.`;
+    }
+
+    if(t.includes("culture")){
+      return `<b>Cultural Heritage Highlights 🏛️</b><br>
+Explore Krujë Castle, Durrës Amphitheatre, Butrint Archaeological Park, Namazgja Mosque, Clock Tower of Krujë, and traditional bazaars. Each site tells a story of Albania’s rich history and traditions.`;
+    }
+    if(t.includes("grunas")){
+      return `<b>Grunas Waterfall – The Crown of Theth 💦</b><br>
+Grunas Waterfall is located in Theth National Park, Northern Albania, surrounded by towering alpine cliffs and lush greenery. The waterfall plunges about 25–30 meters, creating a stunning cascade that attracts hikers, photographers, and nature enthusiasts. Accessible via a scenic hike from Theth village, it showcases the pristine alpine environment and traditional highland culture. The best time to visit is late spring and early summer when melting snow maximizes the water flow.`;
+    }
+
+    if(t.includes("bogova")){
+      return `<b>Bogova Waterfall – A Refreshing Escape 🌿</b><br>
+Situated near Berat in central Albania, Bogova Waterfall flows into a turquoise pool surrounded by rocks and dense forest. It stands about 20 meters tall and is easily reachable via a short hike through Bogova National Park. The waterfall offers swimming opportunities in summer and a peaceful natural retreat. Visitors also experience the nearby historical city of Berat, combining nature with cultural exploration.`;
+    }
+
+    if(t.includes("sotira")){
+      return `<b>Sotira Waterfall – Hidden Cascade of the South 💧</b><br>
+Tucked near the village of Sotirë in southeastern Albania, Sotira Waterfall flows from the Gramoz Mountains in a multi-level cascade. Springtime brings its most impressive flow. Surrounded by forests and minimal human activity, it’s ideal for hikers and nature lovers seeking tranquility. Roads can be rough, so a sturdy vehicle is recommended. Picnics and hiking are popular activities here.`;
+    }
+
+    if(t.includes("kuneva")){
+      return `<b>Kuneva Waterfall – Northern Serenity 🌊</b><br>
+Kuneva Waterfall, located in northern Albania, is a relatively small yet picturesque waterfall nestled in lush greenery. Its crystal-clear waters feed into calm pools, perfect for relaxation and photography. Surrounded by natural forested areas, it offers a peaceful escape and easy hiking trails. The site reflects the untouched beauty of northern Albanian landscapes, combining natural scenery with local culture.`;
+    }
+
+    // ================= DEFAULT =================
+    return "Type a place like Ksamil, Vlore, Dhërmi, Theth, Valbona, Vjosa, Butrint, Krujë, Berat, Gjirokastër, Durrës, Shkodër, Shëngjin, Divjakë, Korçë, Voskopoje, Osum Canyon, Llogara, Lake Shkodra, Karaburun, or landmarks in Krujë for detailed info!";
+  }
+
+  function sendMessage(){
+    const t = input.value.trim();
+    if(!t) return;
+    user(t);
+    input.value = "";
+    setTimeout(()=>{ bot(getResponse(t)); }, 400);
+  }
+</script>
+
+</body>
+</html>
